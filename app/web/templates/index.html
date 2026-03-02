@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AML + Negative News Agent (POC)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>AML + Negative News Agent (POC)</h1>
+      <p class="muted">Runs LangGraph Supervisor → (Negative News + AML Risk) → Investigation Report</p>
+    </header>
+
+    <section class="card">
+      <h2>Input</h2>
+
+      <div class="grid">
+        <div>
+          <label>Entity Type</label>
+          <select id="entity_type">
+            <option value="person" selected>person</option>
+            <option value="org">org</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Name</label>
+          <input id="name" placeholder="e.g., John Doe" value="John Doe" />
+        </div>
+
+        <div>
+          <label>Country (optional)</label>
+          <input id="country" placeholder="e.g., SG" value="SG" />
+        </div>
+
+        <div>
+          <label>DOB / Incorporation (optional)</label>
+          <input id="dob_or_incorp" placeholder="YYYY-MM-DD" />
+        </div>
+      </div>
+
+      <label>Aliases (comma-separated)</label>
+      <input id="aliases" placeholder="e.g., J. Doe, Jonathan Doe" value="J. Doe, Jonathan Doe" />
+
+      <label>Transactions (JSON array)</label>
+      <textarea id="transactions" rows="8">[
+  {"amount": 9500, "currency": "USD", "counterparty_country": "SG", "channel": "wire"},
+  {"amount": 9800, "currency": "USD", "counterparty_country": "SG", "channel": "wire"},
+  {"amount": 9700, "currency": "USD", "counterparty_country": "SG", "channel": "wire"},
+  {"amount": 12000, "currency": "USD", "counterparty_country": "IR", "channel": "wire"}
+]</textarea>
+
+      <div class="actions">
+        <button id="runBtn">Run Investigation</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+      </div>
+
+      <div id="status" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>Output (Investigation Report)</h2>
+      <div id="output" class="output muted">No results yet. Click “Run Investigation”.</div>
+    </section>
+
+    <footer class="footer muted">
+      <span>Tip: You can still use <a href="/docs" target="_blank">/docs</a> for API testing.</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
